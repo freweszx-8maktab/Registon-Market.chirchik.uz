@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Pro Market — Продукты с доставкой и самовывозом в Ташкенте</title>
+    <meta name="description" content="Широкий ассортимент продуктов: мясо, молоко, напитки. Составьте список покупок онлайн в Pro Market.">
+    <meta name="keywords" content="маркет, продукты, цены в Ташкенте, список покупок, магазин у дома">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Open Graph (для красивого отображения в Telegram/WhatsApp при пересылке ссылки) -->
+    <meta property="og:title" content="Pro Market - Твой помощник в покупках">
+    <meta property="og:image" content="ссылка_на_логотип.jpg">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<!-- Иконка во вкладке -->
+<link rel="icon" href="https://flaticon.com" type="image/x-icon">
+
+<body>
+
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">PRO MARKET</div>
+            <div class="search-wrap">
+                <button id="voice-search-btn" class="icon-btn">🎤</button>
+
+                <input type="text" id="main-search" placeholder="Поиск среди товаров...">
+            </div>
+            <div class="header-controls">
+                
+                <button id="wishlist-btn" class="wishlist-trigger">⭐ Список (0)</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Режим</button>
+
+            </div>
+        </div>
+    </header>
+<div class="sort-wrap">
+    <select id="sort-select" onchange="sortProducts()">
+        <option value="default">Сортировка: По умолчанию</option>
+        <option value="cheap">Сначала дешевые</option>
+        <option value="expensive">Сначала дорогие</option>
+    </select>
+</div>
+
+    <main class="container main-grid">
+        <!-- Боковая панель фильтров -->
+      <aside class="sidebar">
+    <!-- Сортировка теперь внутри сайдбара, чтобы не мешать -->
+    <div class="filter-group">
+        <h3>Сортировка</h3>
+        <select id="sort-select" onchange="sortProducts()" class="sort-dropdown">
+            <option value="default">По умолчанию</option>
+            <option value="cheap">Сначала дешевые</option>
+            <option value="expensive">Сначала дорогие</option>
+        </select>
+    </div>
+
+    <div class="filter-group" style="margin-top: 20px;">
+        <h3>Категории</h3>
+        <ul class="category-list">
+            <li><label><input type="checkbox" data-category="milk"> Milk</label></li>
+            <li><label><input type="checkbox" data-category="meat"> Meat</label></li>
+            <li><label><input type="checkbox" data-category="drinks"> Drinks</label></li>
+            <li><label><input type="checkbox" data-category="bread"> Bread</label></li>
+        </ul>
+    </div>
+</aside>
+
+        <!-- Основная витрина -->
+        <section class="content">
+            <div id="product-grid" class="product-grid">
+                <!-- Товары рендерятся через JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Контент модалки меняется динамически -->
+            </div>
+        </div>
+    </div>
+<section class="info-section container">
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-icon">🚛</div>
+            <h4>Быстрая доставка</h4>
+            <p>Доставим продукты за 30 минут в радиусе 3 км от маркета.</p>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">🥦</div>
+            <h4>Всегда свежее</h4>
+            <p>Контроль качества каждые 4 часа. Только проверенные поставщики.</p>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">💎</div>
+            <h4>Бонусная система</h4>
+            <p>Копите 1% с каждой покупки и оплачивайте баллами в магазине.</p>
+        </div>
+    </div>
+</section>
+<section class="extra-info container">
+    <!-- Блок статистики -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <strong>10 000+</strong>
+            <span>Товаров</span>
+        </div>
+        <div class="stat-item">
+            <strong>24/7</strong>
+            <span>Работаем</span>
+        </div>
+        <div class="stat-item">
+            <strong>500+</strong>
+            <span>Заказов в день</span>
+        </div>
+    </div>
+
+    <!-- Компактные ответы на вопросы -->
+    <div class="faq-compact">
+        <h3>Частые вопросы</h3>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <details>
+                    <summary>Как составить список?</summary>
+                    <p>Нажмите кнопку "+ В список" на нужных товарах. Ваш список сохранится в разделе "Список" вверху страницы.</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>Есть ли доставка?</summary>
+                    <p>Да, мы доставляем по всему району. Подробности уточняйте по телефону в контактах.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="partners-app container">
+    <!-- Блок брендов -->
+    <div class="brands-slider">
+        <h3>Наши партнеры</h3>
+        <div class="brands-grid">
+            <span class="brand-item">Musaffo</span>
+            <span class="brand-item">Coca-Cola</span>
+            <span class="brand-item">Nestlé</span>
+            <span class="brand-item">Makfa</span>
+            <span class="brand-item">Pepsi</span>
+            <span class="brand-item">Mazzali</span>
+        </div>
+    </div>
+
+    <!-- Блок мобильного приложения -->
+    <div class="app-promo">
+        <div class="app-text">
+            <h4>PRO MARKET в твоем кармане</h4>
+            <p>Сканируйте товары, копите бонусы и заказывайте доставку в нашем приложении.</p>
+        </div>
+        <div class="app-buttons">
+            <a href="#" class="app-link">App Store</a>
+            <a href="#" class="app-link">Google Play</a>
+        </div>
+    </div>
+</section>
+<section class="recipes-section container">
+    <div class="section-header">
+        <h3>🍴 Что приготовить сегодня?</h3>
+        <p>Ингредиенты для этих блюд уже ждут вас в Pro Market</p>
+    </div>
+    
+    <div class="recipes-grid">
+        <!-- Рецепт 1 -->
+        <div class="recipe-card">
+            <div class="recipe-img" style="background-image: url('https://unsplash.com')"></div>
+            <div class="recipe-info">
+                <span class="recipe-tag">15 мин</span>
+                <h4>Легкий Цезарь</h4>
+                <p>Вам понадобятся: куриное филе, сыр, черри.</p>
+                <button class="recipe-btn" onclick="showRecipeIngredients(['Куриное филе', 'Сыр Гауда'])">Посмотреть продукты</button>
+            </div>
+        </div>
+
+        <!-- Рецепт 2 -->
+        <div class="recipe-card">
+            <div class="recipe-img" style="background-image: url('https://unsplash.com')"></div>
+            <div class="recipe-info">
+                <span class="recipe-tag">40 мин</span>
+                <h4>Паста Карбонара</h4>
+                <p>Вам понадобятся: спагетти, сливки, бекон.</p>
+                <button class="recipe-btn" onclick="showRecipeIngredients(['Сливки', 'Сыр'])">Посмотреть продукты</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="about-market">
+    <div class="about-overlay">
+        <div class="about-content">
+            <h2>About Our Market</h2>
+            <p>
+                Welcome to our grocery market, where freshness meets quality.
+                We provide the best fruits, vegetables, dairy products, and
+                everyday essentials for your family.
+            </p>
+
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>10K+</h3>
+                    <span>Happy Customers</span>
+                </div>
+
+                <div class="stat-box">
+                    <h3>500+</h3>
+                    <span>Products</span>
+                </div>
+
+                <div class="stat-box">
+                    <h3>24/7</h3>
+                    <span>Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ingredients-section container">
+    <div class="ingredients-left">
+        <span class="mini-title">Fresh Ingredients</span>
+        <h2>Только свежие продукты каждый день</h2>
+        <p>
+            Мы ежедневно обновляем ассортимент: овощи, фрукты, молочные продукты,
+            мясо и напитки только от проверенных поставщиков.
+        </p>
+
+        <div class="ingredients-list">
+            <div class="ingredient-box">🥦 Fresh Vegetables</div>
+            <div class="ingredient-box">🍎 Natural Fruits</div>
+            <div class="ingredient-box">🥛 Dairy Products</div>
+            <div class="ingredient-box">🥩 Fresh Meat</div>
+        </div>
+    </div>
+
+    <div class="ingredients-right">
+        <div class="big-card">
+            <h3>Daily Quality Check</h3>
+            <p>Проверка качества каждые 4 часа</p>
+            <span>100% Fresh</span>
+        </div>
+    </div>
+</section>
+<button id="scrollToTop" class="scroll-btn">↑</button>
+
+    <script src="app.js"></script>
+    <footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-info">
+            <h3>PRO MARKET</h3>
+            <p>Ваш любимый маркет у дома. Только свежие продукты каждый день.</p>
+            <div class="social-links">
+                <a href="#">Telegram</a> | <a href="#">Instagram</a> | <a href="#">Facebook</a>
+            </div>
+        </div>
+        
+        <div class="footer-contacts">
+            <h4>Наши контакты</h4>
+            <p>📞 +998 (90) 123-45-67</p>
+            <p>📍 г. Ташкент, ул. Примерная, 10</p>
+            <p>⏰ Режим работы: 24/7 (Круглосуточно)</p>
+        </div>
+
+        <div class="footer-map">
+            <!-- Интерактивная карта (заглушка) -->
+            <div id="map" style="width: 100%; height: 150px; background: #ddd; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                Здесь будет карта (Google/Yandex)
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Pro Market. Все права защищены.</p>
+    </div>
+</footer>
+
+</body>
+</html>
